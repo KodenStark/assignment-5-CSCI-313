@@ -1,0 +1,64 @@
+<div class="budget-container">
+
+  <div class="budget-header">
+    <h1>Budget Planner</h1>
+    <button mat-button routerLink="/dashboard">Back to Dashboard</button>
+  </div>
+
+  <h3>{{ currentMonth }}</h3>
+
+  <!-- Add Budget Form -->
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Set a Budget</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Category</mat-label>
+        <mat-select [(ngModel)]="newBudget.category">
+          <mat-option *ngFor="let cat of categories" [value]="cat.name">
+            {{ cat.icon }} {{ cat.name }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Budget Amount</mat-label>
+        <input matInput type="number" [(ngModel)]="newBudget.amount" />
+      </mat-form-field>
+
+      <p *ngIf="error" style="color: red;">{{ error }}</p>
+      <p *ngIf="success" style="color: green;">{{ success }}</p>
+
+      <button mat-raised-button color="primary" (click)="onAddBudget()">Save Budget</button>
+
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Budget vs Actual -->
+  <mat-card *ngFor="let budget of budgets">
+    <mat-card-header>
+      <mat-card-title>{{ budget.category }}</mat-card-title>
+      <mat-card-subtitle>
+        ${{ getSpent(budget) | number:'1.2-2' }} of ${{ budget.amount | number:'1.2-2' }}
+      </mat-card-subtitle>
+    </mat-card-header>
+    <mat-card-content>
+
+      <p *ngIf="isNearLimit(budget)" style="color: orange;">
+        ⚠️ Warning — nearing or over budget!
+      </p>
+
+      <mat-progress-bar
+        [value]="getSpendingPercent(budget)"
+        [color]="isNearLimit(budget) ? 'warn' : 'primary'">
+      </mat-progress-bar>
+
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-button color="warn" (click)="onDeleteBudget(budget.id!)">Delete</button>
+    </mat-card-actions>
+  </mat-card>
+
+</div>

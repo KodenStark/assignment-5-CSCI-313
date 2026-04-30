@@ -1,0 +1,19 @@
+<div class="auth-container">
+  <h2>Register</h2>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Email</mat-label>
+    <input matInput type="email" [(ngModel)]="email" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Password</mat-label>
+    <input matInput type="password" [(ngModel)]="password" />
+  </mat-form-field>
+
+  <p *ngIf="error" style="color: red;">{{ error }}</p>
+
+  <button mat-raised-button color="primary" (click)="onRegister()">Register</button>
+
+  <p>Already have an account? <a routerLink="/login">Login</a></p>
+</div>

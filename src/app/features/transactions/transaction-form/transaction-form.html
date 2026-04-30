@@ -1,0 +1,38 @@
+<div class="form-container">
+  <h2>Add Transaction</h2>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Amount</mat-label>
+    <input matInput type="number" [(ngModel)]="transaction.amount" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Category</mat-label>
+    <mat-select [(ngModel)]="transaction.category">
+      <mat-option *ngFor="let cat of categories" [value]="cat.name">
+        {{ cat.icon }} {{ cat.name }}
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Date</mat-label>
+    <input matInput type="date" [(ngModel)]="transaction.date" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Notes</mat-label>
+    <textarea matInput [(ngModel)]="transaction.notes"></textarea>
+  </mat-form-field>
+
+  <mat-radio-group [(ngModel)]="transaction.type">
+    <mat-radio-button value="expense">Expense</mat-radio-button>
+    <mat-radio-button value="income">Income</mat-radio-button>
+  </mat-radio-group>
+
+  <p *ngIf="error" style="color: red;">{{ error }}</p>
+
+  <button mat-raised-button color="primary" (click)="onSubmit()">Save</button>
+  <button mat-button (click)="onCancel()">Cancel</button>
+
+</div>

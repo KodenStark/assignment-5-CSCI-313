@@ -1,0 +1,84 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <button mat-raised-button color="warn" (click)="onLogout()">Logout</button>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="summary-cards">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Balance</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <h2 [style.color]="balance >= 0 ? 'green' : 'red'">${{ balance | number: '1.2-2' }}</h2>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Total Income</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <h2 style="color: green">${{ totalIncome | number: '1.2-2' }}</h2>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Total Expenses</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <h2 style="color: red">${{ totalExpenses | number: '1.2-2' }}</h2>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Add Transaction Button -->
+  <button mat-raised-button color="primary" routerLink="/add-transaction">+ Add Transaction</button>
+  <div class="nav-buttons">
+    <button mat-raised-button color="primary" routerLink="/add-transaction">
+      + Add Transaction
+    </button>
+    <button mat-raised-button routerLink="/transactions">View All Transactions</button>
+    <button mat-raised-button routerLink="/budget">Budget Planner</button>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts-container">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Spending by Category</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <canvas #pieCanvas></canvas>
+      </mat-card-content>
+    </mat-card>
+
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Income vs Expenses</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <canvas #barCanvas></canvas>
+      </mat-card-content>
+    </mat-card>
+  </div>
+
+  <!-- Recent Transactions -->
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Recent Transactions</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <p *ngIf="transactions.length === 0">No transactions yet.</p>
+      <div *ngFor="let t of transactions.slice(0, 5)" class="transaction-item">
+        <span>{{ t.category }} — {{ t.notes }}</span>
+        <span [style.color]="t.type === 'income' ? 'green' : 'red'">
+          {{ t.type === 'income' ? '+' : '-' }}${{ t.amount | number: '1.2-2' }}
+        </span>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>
